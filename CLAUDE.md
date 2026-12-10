@@ -77,8 +77,11 @@ workstation. To release:
 4. Push the matching tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 
 The workflow refuses unless the tag equals `v` + `VERSION`, the commit is on
-`main`, and CI from a push to `main` passed on that exact commit. `v*` tags
-cannot be deleted or moved, so a bad release is fixed with a new version.
+`main`, and CI from a push to `main` passed on that exact commit. After
+rubygems.org serves the version, the `github-release` job creates the GitHub
+Release for the tag, with that version's `CHANGELOG.md` section as the notes.
+It fails if that section is missing or empty, so step 2 must come first. `v*`
+tags cannot be deleted or moved, so a bad release is fixed with a new version.
 
 ### CLI Commands
 
